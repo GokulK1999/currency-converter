@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Currency converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Currency converter</h1>
+    <p class="intro">Uses daily reference rates from the European Central Bank.</p>
+
+    <form id="converter" novalidate>
+      <div class="field amount-field">
+        <label for="amount">Amount</label>
+        <input id="amount" type="text" inputmode="decimal" autocomplete="off" value="1000" aria-describedby="amount-error">
+        <p id="amount-error" class="field-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="from">From</label>
+        <select id="from"></select>
+      </div>
+
+      <button type="button" id="swap">Swap</button>
+
+      <div class="field">
+        <label for="to">To</label>
+        <select id="to"></select>
+      </div>
+    </form>
+
+    <!-- script.js fills this in. data-state is loading, error, empty, invalid or success -->
+    <section id="result" data-state="loading" tabindex="-1" aria-label="Result">
+      <div role="status">
+        <p id="result-title">Loading exchange rates</p>
+        <p id="result-text"></p>
+      </div>
+      <button type="button" id="retry" hidden>Try again</button>
+    </section>
+  </main>
+
+  <footer>
+    <h2>See each state</h2>
+    <nav aria-label="Demo states">
+      <ul>
+        <li><a href="?">Live rates</a></li>
+        <li><a href="?demo=loading">Loading</a></li>
+        <li><a href="?demo=error">Error</a></li>
+        <li><a href="?demo=empty">Empty</a></li>
+      </ul>
+    </nav>
+    <p>Rates come from the <a href="https://frankfurter.dev/">Frankfurter API</a> and are for reference only.</p>
+  </footer>
+</body>
+</html>
