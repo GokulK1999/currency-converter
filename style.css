@@ -1,0 +1,267 @@
+:root {
+  color-scheme: light;
+  --background: #dfeae1;
+  --surface: #fbfdfb;
+  --text: #10302a;
+  --muted: #45605a;
+  --line: #6d877f;
+  --accent: #0c5b48;
+  --error: #a32018;
+  --error-surface: #fdecea;
+  --empty: #6b4a00;
+  --empty-surface: #fdf3d6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 48rem;
+  padding: 2rem 1rem;
+  color: var(--text);
+  background: var(--background);
+  font-family: "Archivo", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 8vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.intro {
+  margin: 0.75rem 0 2rem;
+  color: var(--muted);
+}
+
+/* Form */
+form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: end;
+}
+
+.amount-field {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+input,
+select,
+button {
+  min-height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  color: var(--text);
+  background-color: var(--surface);
+  font: inherit;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+}
+
+#amount {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+input[aria-invalid="true"] {
+  border: 2px solid var(--error);
+}
+
+.field-error {
+  margin: 0.25rem 0 0;
+  color: var(--error);
+}
+
+.field-error:empty {
+  display: none;
+}
+
+button {
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 3px;
+}
+
+/* Result: each state has its own color, border and icon as well as its own text */
+#result {
+  position: relative;
+  min-height: 10rem;
+  margin: 1.5rem 0 0;
+  padding: 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 0.5rem;
+}
+
+#result p {
+  margin: 0;
+}
+
+#result-title {
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+#result #result-text {
+  margin-top: 0.5rem;
+}
+
+#retry {
+  margin-top: 1rem;
+  border-color: var(--error);
+  color: #fff;
+  background: var(--error);
+}
+
+[data-state="loading"],
+[data-state="error"],
+[data-state="empty"] {
+  --icon-space: 3.25rem;
+}
+
+#result:is([data-state="loading"], [data-state="error"], [data-state="empty"]) {
+  padding-left: calc(1.5rem + var(--icon-space));
+}
+
+#result::before {
+  box-sizing: border-box;
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 2.25rem;
+  text-align: center;
+}
+
+#result[data-state="loading"] {
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+#result[data-state="loading"]::before {
+  content: "";
+  border: 4px solid #c3d3c9;
+  border-top-color: var(--accent);
+  animation: spin 1s linear infinite;
+}
+
+#result[data-state="error"] {
+  border-color: var(--error);
+  background: var(--error-surface);
+}
+
+#result[data-state="error"]::before {
+  content: "!";
+  color: #fff;
+  background: var(--error);
+}
+
+#result[data-state="empty"] {
+  border: 2px dashed var(--empty);
+  background: var(--empty-surface);
+}
+
+#result[data-state="empty"]::before {
+  content: "\2013";
+  border: 2px solid var(--empty);
+  color: var(--empty);
+  line-height: 1.9rem;
+}
+
+#result[data-state="invalid"] {
+  border-color: var(--line);
+}
+
+#result[data-state="success"] {
+  color: #fff;
+  background: var(--accent);
+}
+
+#result[data-state="success"] #result-title {
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #result[data-state="loading"]::before {
+    animation: none;
+  }
+}
+
+/* Footer */
+footer {
+  margin-top: 2.5rem;
+  color: var(--muted);
+}
+
+footer h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.25rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+footer a {
+  display: inline-block;
+  padding: 0.25rem 0;
+  color: var(--accent);
+}
+
+footer a[aria-current] {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 36rem) {
+  form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #swap {
+    justify-self: start;
+  }
+}
